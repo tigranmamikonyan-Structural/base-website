@@ -1,0 +1,74 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Advantages from '../components/Advantages.astro';
+import ContactBlock from '../components/ContactBlock.astro';
+import { services, stats, portfolioCategories } from '../data/site.js';
+import { projects } from '../data/projects.js';
+const slides = ['/img/eng-2.jpg', '/img/arch-2.jpg', '/img/arch-4.jpg', '/img/eng-4.jpg', '/img/arch-6.jpg'];
+const covers = { architecture: '/img/arch-4.jpg', engineering: '/img/eng-4.jpg' };
+---
+<Base>
+  <div class="container">
+    <section class="hero">
+      <div>
+        <h1>Մենք ստեղծում ենք հարմարավետություն՝ նախագծելով կյանքի նոր որակ ապահովող շինություններ</h1>
+        <div class="hero-actions">
+          <a class="btn" href="/contact">Կապ մեզ հետ</a>
+          <a class="btn btn-dark" href="/portfolio/architecture">Տեսնել պորտֆոլիոն</a>
+        </div>
+      </div>
+      <div class="slider" id="slider">
+        {slides.map((s, i) => <img src={s} alt="" class:list={{ on: i === 0 }} loading={i ? 'lazy' : 'eager'} />)}
+        <div class="dots">{slides.map((_, i) => <button aria-label={`Նկար ${i + 1}`} class:list={{ on: i === 0 }} />)}</div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">Մեր ծառայությունները</h2>
+      <p class="section-sub">Մենք առաջարկում ենք երեք հիմնական ծառայություն</p>
+      <div class="grid-3">
+        {services.map((s) => (
+          <article class="card service-card">
+            <img src={s.image} alt={s.title} loading="lazy" />
+            <div class="body">
+              <h3>{s.title}</h3>
+              <p>{s.short}</p>
+              <a class="link-more" href={`/services/${s.slug}`}>Ավելին <Icon name="arrow" size={14} /></a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0">
+      <h2 class="section-title" style="margin-bottom:22px">Մեր կատարած աշխատանքը թվերով</h2>
+      <div class="stats">{stats.map((s) => <div><strong>{s.value}</strong><span>{s.label}</span></div>)}</div>
+    </section>
+
+    <section class="section" style="padding-top:0">
+      <h2 class="section-title">Պորտֆոլիո</h2>
+      <p class="section-sub">Ծանոթացեք մեր հարուստ պորտֆոլիոյին</p>
+      {Object.entries(portfolioCategories).map(([k, c]) => (
+        <a class="banner" href={`/portfolio/${k}`}>
+          <img src={covers[k]} alt={c.title} loading="lazy" />
+          <span class="label">{c.title}<small>Ավելին <Icon name="arrow" size={12} /></small></span>
+        </a>
+      ))}
+    </section>
+
+    <Advantages />
+    <ContactBlock />
+  </div>
+  <script>
+    const s = document.getElementById('slider');
+    if (s) {
+      const imgs = s.querySelectorAll('img');
+      const dots = s.querySelectorAll('.dots button');
+      let i = 0;
+      const go = (n) => { imgs[i].classList.remove('on'); dots[i].classList.remove('on'); i = n; imgs[i].classList.add('on'); dots[i].classList.add('on'); };
+      dots.forEach((d, n) => d.addEventListener('click', () => go(n)));
+      setInterval(() => go((i + 1) % imgs.length), 5000);
+    }
+  </script>
+</Base>

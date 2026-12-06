@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import Tile from './Tile.astro';
+import { portfolioCategories } from '../data/site.js';
+import { projects } from '../data/projects.js';
+const { cat } = Astro.props;
+const c = portfolioCategories[cat];
+const list = projects.filter((p) => p.category === cat);
+---
+<Base title={`Պորտֆոլիո — ${c.title}`}>
+  <div class="container">
+    <h1 class="page-title">{c.title}</h1>
+    <p class="page-sub">{c.intro}</p>
+    <div class="tabs">
+      {Object.entries(portfolioCategories).map(([k, v]) => <a href={`/portfolio/${k}`} class:list={{ on: k === cat }}>{v.title}</a>)}
+    </div>
+    <div class="grid-2">{list.map((p) => <Tile p={p} />)}</div>
+  </div>
+</Base>

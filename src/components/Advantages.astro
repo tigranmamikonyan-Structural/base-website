@@ -1,0 +1,12 @@
+---
+import Icon from './Icon.astro';
+import { advantages } from '../data/site.js';
+---
+<section class="section">
+  <h2 class="section-title" style="margin-bottom:28px">Մեր առավելությունները</h2>
+  <div class="grid-3">
+    {advantages.map((a) => (
+      <div class="adv"><Icon name={a.icon} /><h3>{a.title}</h3><p>{a.text}</p></div>
+    ))}
+  </div>
+</section>

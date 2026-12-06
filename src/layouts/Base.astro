@@ -1,0 +1,100 @@
+---
+import Logo from '../components/Logo.astro';
+import Icon from '../components/Icon.astro';
+import { site, services } from '../data/site.js';
+import '../styles/global.css';
+
+const { title, description = 'BASE — ճարտարապետական և կոնստրուկտիվ նախագծման բյուրո Երևանում։' } = Astro.props;
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const is = (p) => (p === '/' ? path === '/' : path.startsWith(p));
+const fullTitle = title ? `${title} | BASE` : 'BASE | Ճարտարապետներ և կոնստրուկտորներ';
+---
+<!doctype html>
+<html lang="hy">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@300;400;500;600;700&family=Montserrat:wght@500;600&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="/" class="brand"><Logo /></a>
+        <button class="menu-toggle" aria-label="Մենյու" aria-expanded="false"><Icon name="menu" /></button>
+        <nav class="nav">
+          <a href="/" class:list={{ active: is('/') }}>Գլխավոր</a>
+          <a href="/portfolio/architecture" class:list={{ active: is('/portfolio') }}>Պորտֆոլիո</a>
+          <div class="dropdown">
+            <button class:list={['dropdown-btn', { active: is('/services') }]} aria-haspopup="true">
+              Ծառայություններ <Icon name="chevron" size={16} />
+            </button>
+            <div class="dropdown-menu">
+              {services.map((s) => <a href={`/services/${s.slug}`}>{s.title}</a>)}
+            </div>
+          </div>
+          <a href="/about" class:list={{ active: is('/about') }}>Մեր մասին</a>
+          <a href={site.phoneHref} class="phone-btn"><Icon name="phone" size={16} /> {site.phone}</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <a href="/" class="brand"><Logo invert /></a>
+        <div class="footer-cols">
+          <div>
+            <h4>Կարևոր հղումներ</h4>
+            <a href="/services/architecture">Ծառայություններ</a>
+            <a href="/about">Մեր մասին</a>
+            <a href="/contact">Կապ մեզ հետ</a>
+          </div>
+          <div>
+            <h4>Կապ մեզ հետ</h4>
+            <a href={`mailto:${site.email}`}>{site.email}</a>
+            <a href={site.phoneHref}>Հեռ.: {site.phone}</a>
+            <span>{site.address[0]}<br />{site.address[1]}</span>
+          </div>
+          <div>
+            <h4>Հետևիր մեզ</h4>
+            <div class="social">
+              <a href={site.social.facebook} aria-label="Facebook"><Icon name="facebook" size={18} /></a>
+              <a href={site.social.instagram} aria-label="Instagram"><Icon name="instagram" size={18} /></a>
+              <a href={site.social.linkedin} aria-label="LinkedIn"><Icon name="linkedin" size={18} /></a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="container copyright">© {new Date().getFullYear()} BASE LLC</div>
+    </footer>
+
+    <script>
+      const t = document.querySelector('.menu-toggle');
+      const n = document.querySelector('.nav');
+      t?.addEventListener('click', () => {
+        const open = n.classList.toggle('open');
+        t.setAttribute('aria-expanded', String(open));
+      });
+      document.querySelectorAll('.dropdown-btn').forEach((b) =>
+        b.addEventListener('click', (e) => {
+          e.stopPropagation();
+          b.parentElement.classList.toggle('open');
+        })
+      );
+      document.addEventListener('click', () =>
+        document.querySelectorAll('.dropdown.open').forEach((d) => d.classList.remove('open'))
+      );
+    </script>
+  </body>
+</html>

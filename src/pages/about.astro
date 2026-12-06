@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import Logo from '../components/Logo.astro';
+import Advantages from '../components/Advantages.astro';
+import ContactBlock from '../components/ContactBlock.astro';
+---
+<Base title="Մեր մասին">
+  <div class="container">
+    <div class="card about-card">
+      <Logo />
+      <h1 style="font-size:24px">Մեր Մասին</h1>
+      <p><strong>Base Bureau</strong>-ն հիմնադրվել է 2018 թվականին՝ ճարտարապետների և կոնստրուկտոր ինժեներների թիմի կողմից։ Մեր առաքելությունն է ստեղծել հարմարավետ, անվտանգ և ժամանակակից շինություններ՝ համատեղելով ճարտարապետական մտածողությունը և ինժեներական ճշգրտությունը։ Ծառայությունների փորձով, նորարարական տեխնոլոգիաներով և անհատական մոտեցմամբ մենք աջակցում ենք մեր պատվիրատուներին նախագծի բոլոր փուլերում։</p>
+    </div>
+    <Advantages />
+    <ContactBlock />
+  </div>
+</Base>

@@ -1,0 +1,7 @@
+---
+const { p } = Astro.props;
+---
+<a class="tile" href={`/portfolio/${p.slug}`}>
+  <img src={p.cover} alt={p.title} loading="lazy" />
+  <span class="over">{p.title}</span>
+</a>

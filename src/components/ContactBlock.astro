@@ -1,0 +1,50 @@
+---
+import Icon from './Icon.astro';
+import { site } from '../data/site.js';
+---
+<div class="contact-wrap">
+  <div class="card contact-info">
+    <h3>Կոնտակտային տվյալներ</h3>
+    <div class="item"><Icon name="mail" /><a href={`mailto:${site.email}`}>{site.email}</a></div>
+    <div class="item"><Icon name="phone" /><a href={site.phoneHref}>Հեռ.: {site.phone}</a></div>
+    <div class="item"><Icon name="pin" /><span>{site.address[0]}<br />{site.address[1]}</span></div>
+  </div>
+  <form class="contact-form" data-key={site.web3formsKey} data-email={site.email}>
+    <h3>Ունե՞ք հարցեր</h3>
+    <input name="name" placeholder="Ձեր անունը" required />
+    <div class="row">
+      <input name="email" type="email" placeholder="Էլ. փոստ" required />
+      <input name="phone" type="tel" placeholder="Հեռ." />
+    </div>
+    <textarea name="message" placeholder="Գրեք ձեր նամակը" required></textarea>
+    <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off" />
+    <div class="actions"><span class="status" aria-live="polite"></span><button class="btn" type="submit">Ուղարկել</button></div>
+  </form>
+</div>
+<script>
+  document.querySelectorAll('form.contact-form').forEach((f) => {
+    f.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const status = f.querySelector('.status');
+      const data = Object.fromEntries(new FormData(f));
+      if (data.botcheck) return;
+      const key = f.dataset.key;
+      if (!key) {
+        const body = `${data.message}\n\n${data.name}\n${data.email}\n${data.phone || ''}`;
+        location.href = `mailto:${f.dataset.email}?subject=${encodeURIComponent('Հարց կայքից՝ ' + data.name)}&body=${encodeURIComponent(body)}`;
+        return;
+      }
+      status.textContent = 'Ուղարկվում է...';
+      try {
+        const r = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ access_key: key, subject: 'Նոր հաղորդագրություն baseteam.am-ից', from_name: 'baseteam.am', ...data }),
+        });
+        const j = await r.json();
+        if (j.success) { f.reset(); status.textContent = 'Շնորհակալություն, նամակն ուղարկված է։'; }
+        else status.textContent = 'Սխալ. փորձեք կրկին կամ զանգահարեք։';
+      } catch { status.textContent = 'Սխալ. փորձեք կրկին կամ զանգահարեք։'; }
+    });
+  });
+</script>

@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from './Icon.astro';
+import Tile from './Tile.astro';
+import ContactBlock from './ContactBlock.astro';
+import { services } from '../data/site.js';
+import { projects } from '../data/projects.js';
+const s = services.find((x) => x.slug === Astro.props.slug);
+const works = projects.filter((p) => p.category === s.portfolio).slice(0, 4);
+---
+<Base title={s.title} description={s.short}>
+  <div class="container">
+    <div class="page-hero"><img src={s.image} alt={s.title} /><h1>{s.title}</h1></div>
+    <div class="card text-card"><h2>{s.title}</h2><p>{s.text}</p></div>
+    <section>
+      <div class="works-head">
+        <h2>Մեր աշխատանքները</h2>
+        <a class="btn" href={`/portfolio/${s.portfolio}`}>Տեսնել բոլորը <Icon name="arrow" size={14} /></a>
+      </div>
+      <div class="grid-2">{works.map((p) => <Tile p={p} />)}</div>
+    </section>
+    <section class="section"><ContactBlock /></section>
+  </div>
+</Base>
