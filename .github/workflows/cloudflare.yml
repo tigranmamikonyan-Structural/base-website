@@ -1,7 +1,7 @@
 name: Deploy to Cloudflare Pages
 on:
   push:
-    branches: [main]
+    branches: [main, full-site]
   workflow_dispatch:
 permissions:
   contents: read
@@ -29,8 +29,9 @@ jobs:
       - name: Create Pages project (first run only)
         run: npx --yes wrangler@4 pages project create "$PROJECT" --production-branch main || echo "Project exists or could not be created, continuing"
       - name: Deploy
-        run: npx --yes wrangler@4 pages deploy dist --project-name "$PROJECT" --branch main --commit-dirty=true
+        run: npx --yes wrangler@4 pages deploy dist --project-name "$PROJECT" --branch "${{ github.ref_name }}" --commit-dirty=true
       - name: Attach custom domain
+        if: github.ref_name == 'main'
         run: |
           curl -s -X POST "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/$PROJECT/domains" \
             -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" -H "Content-Type: application/json" \
