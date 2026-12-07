@@ -30,11 +30,24 @@ jobs:
         run: npx --yes wrangler@4 pages project create "$PROJECT" --production-branch main || echo "Project exists or could not be created, continuing"
       - name: Deploy
         run: npx --yes wrangler@4 pages deploy dist --project-name "$PROJECT" --branch "${{ github.ref_name }}" --commit-dirty=true
-      - name: Attach custom domain
+      - name: Attach custom domains (production)
         if: github.ref_name == 'main'
         run: |
-          curl -s -X POST "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/$PROJECT/domains" \
-            -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" -H "Content-Type: application/json" \
-            --data "{\"name\":\"$DOMAIN\"}" | jq '{success, errors, status: .result.status}'
-          curl -s "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/$PROJECT/domains" \
-            -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" | jq '[.result[]? | {name, status, validation: .validation_data.status}]'
+          API=https://api.cloudflare.com/client/v4
+          H="Authorization: Bearer $CLOUDFLARE_API_TOKEN"
+          for D in baseteam.am www.baseteam.am; do
+            curl -s -X POST "$API/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/$PROJECT/domains" -H "$H" -H "Content-Type: application/json" --data "{\"name\":\"$D\"}" | jq -c '{domain: .result.name, success, errors}'
+          done
+          ZONE=$(curl -s "$API/zones?name=baseteam.am" -H "$H" | jq -r '.result[0].id // empty')
+          echo "zone found: ${ZONE:+yes}"
+          if [ -n "$ZONE" ]; then
+            EXIST=$(curl -s "$API/zones/$ZONE/dns_records?per_page=100" -H "$H")
+            echo "$EXIST" | jq -c '{success, errors, records: [.result[]? | {type, name, content}]}'
+            for N in baseteam.am www.baseteam.am; do
+              if ! echo "$EXIST" | jq -e --arg n "$N" '.result[]? | select(.name==$n and (.type=="CNAME" or .type=="A"))' >/dev/null; then
+                curl -s -X POST "$API/zones/$ZONE/dns_records" -H "$H" -H "Content-Type: application/json" \
+                  --data "{\"type\":\"CNAME\",\"name\":\"$N\",\"content\":\"base-website-2y6.pages.dev\",\"proxied\":true}" | jq -c '{created: .result.name, success, errors}'
+              fi
+            done
+          fi
+          curl -s "$API/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/$PROJECT/domains" -H "$H" | jq -c '[.result[]? | {name, status, validation: .validation_data.status, err: .validation_data.error_message}]'
