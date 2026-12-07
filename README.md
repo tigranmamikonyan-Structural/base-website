@@ -13,11 +13,8 @@ npm install
 npm run dev
 ```
 
-## DNS (name.am, nameserver-ները չփոխել)
-| Տեսակ | Անուն | Արժեք |
-|---|---|---|
-| A | @ | 185.199.108.153 |
-| A | @ | 185.199.109.153 |
-| A | @ | 185.199.110.153 |
-| A | @ | 185.199.111.153 |
-| CNAME | www | <github-user>.github.io |
+## Hosting
+Cloudflare Pages (project `base-website`), connected to this GitHub repo.
+- `main` = production (baseteam.am, www.baseteam.am)
+- `full-site` = test (https://full-site.base-website-2y6.pages.dev)
+Build: Astro, `npm run build`, output `dist`.
