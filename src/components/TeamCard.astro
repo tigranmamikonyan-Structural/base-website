@@ -1,0 +1,9 @@
+---
+const { m } = Astro.props;
+const initials = m.name.split(' ').map((w) => w[0]).join('');
+---
+<a class="member" href={`/team/${m.slug}`}>
+  {m.photo ? <img src={m.photo} alt={m.name} loading="lazy" /> : <span class="ph">{initials}</span>}
+  <strong>{m.name}</strong>
+  <span class="pos">{m.role}</span>
+</a>

@@ -8,9 +8,9 @@ export const site = {
   address: ['Աբելյան 6/1,', 'Երևան, Հայաստան'],
   mapQuery: 'Abelyan 6/1, Yerevan',
   social: {
-    facebook: '#',
-    instagram: '#',
-    linkedin: '#',
+    facebook: '',
+    instagram: '',
+    linkedin: '',
   },
   // Web3Forms access key (անվճար՝ https://web3forms.com). Մինչ բանալին չկա, ձևը կբացի email ծրագիրը։
   web3formsKey: '',
@@ -29,7 +29,7 @@ export const services = [
   },
   {
     slug: 'engineering',
-    title: 'Շինությունների նախագծում',
+    title: 'Ճարտարագիտություն',
     short:
       'Կոնստրուկտիվ հաշվարկներ և նախագծում՝ հուսալի ու սեյսմակայուն շինությունների համար։',
     text:
@@ -55,7 +55,7 @@ export const portfolioCategories = {
     intro: 'Մենք նախագծերը կյանքի ենք կոչում համաձայն նորարարական վերջին լուծումների։',
   },
   engineering: {
-    title: 'Շինությունների նախագծում',
+    title: 'Ճարտարագիտություն',
     intro: 'Մենք նախագծերը կյանքի ենք կոչում համաձայն նորարարական վերջին լուծումների։',
   },
 };

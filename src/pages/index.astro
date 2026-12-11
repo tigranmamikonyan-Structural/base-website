@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import Advantages from '../components/Advantages.astro';
 import ContactBlock from '../components/ContactBlock.astro';
-import { services, stats, portfolioCategories } from '../data/site.js';
+import { services, portfolioCategories } from '../data/site.js';
 import { projects } from '../data/projects.js';
 const slides = ['/img/eng-2.jpg', '/img/arch-2.jpg', '/img/arch-4.jpg', '/img/eng-4.jpg', '/img/arch-6.jpg'];
 const covers = { architecture: '/img/arch-4.jpg', engineering: '/img/eng-4.jpg' };
@@ -39,11 +39,6 @@ const covers = { architecture: '/img/arch-4.jpg', engineering: '/img/eng-4.jpg' 
           </article>
         ))}
       </div>
-    </section>
-
-    <section class="section" style="padding-top:0">
-      <h2 class="section-title" style="margin-bottom:22px">Մեր կատարած աշխատանքը թվերով</h2>
-      <div class="stats">{stats.map((s) => <div><strong>{s.value}</strong><span>{s.label}</span></div>)}</div>
     </section>
 
     <section class="section" style="padding-top:0">

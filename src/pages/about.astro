@@ -2,6 +2,8 @@
 import Base from '../layouts/Base.astro';
 import Logo from '../components/Logo.astro';
 import Advantages from '../components/Advantages.astro';
+import TeamCard from '../components/TeamCard.astro';
+import { shownTeam } from '../data/team.js';
 import ContactBlock from '../components/ContactBlock.astro';
 ---
 <Base title="Մեր մասին">
@@ -9,8 +11,12 @@ import ContactBlock from '../components/ContactBlock.astro';
     <div class="card about-card">
       <Logo size="lg" />
       <h1 style="font-size:24px">Մեր Մասին</h1>
-      <p><strong>Base Bureau</strong>-ն հիմնադրվել է 2018 թվականին՝ ճարտարապետների և կոնստրուկտոր ինժեներների թիմի կողմից։ Մեր առաքելությունն է ստեղծել հարմարավետ, անվտանգ և ժամանակակից շինություններ՝ համատեղելով ճարտարապետական մտածողությունը և ինժեներական ճշգրտությունը։ Ծառայությունների փորձով, նորարարական տեխնոլոգիաներով և անհատական մոտեցմամբ մենք աջակցում ենք մեր պատվիրատուներին նախագծի բոլոր փուլերում։</p>
+      <p><strong>BASE LLC</strong>-ն հիմնադրվել է 2023 թվականին՝ ճարտարապետների և կոնստրուկտոր ինժեներների թիմի կողմից։ Մեր առաքելությունն է ստեղծել հարմարավետ, անվտանգ և ժամանակակից շինություններ՝ համատեղելով ճարտարապետական մտածողությունը և ինժեներական ճշգրտությունը։ Ծառայությունների փորձով, նորարարական տեխնոլոգիաներով և անհատական մոտեցմամբ մենք աջակցում ենք մեր պատվիրատուներին նախագծի բոլոր փուլերում։</p>
     </div>
+    <section class="section" style="padding-bottom:0">
+      <h2 class="section-title" style="margin-bottom:28px">Մեր թիմը</h2>
+      <div class="team-grid">{shownTeam.map((m) => <TeamCard m={m} />)}</div>
+    </section>
     <Advantages />
     <ContactBlock />
   </div>

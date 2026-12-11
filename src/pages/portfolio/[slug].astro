@@ -3,12 +3,14 @@ import Base from '../../layouts/Base.astro';
 import Icon from '../../components/Icon.astro';
 import Cta from '../../components/Cta.astro';
 import { projects } from '../../data/projects.js';
+import { team } from '../../data/team.js';
 export function getStaticPaths() {
   return projects.map((p) => ({ params: { slug: p.slug }, props: { p } }));
 }
 const { p } = Astro.props;
 const url = new URL(`/portfolio/${p.slug}`, Astro.site).href;
 const enc = encodeURIComponent(url);
+const people = (p.people || []).map((x) => ({ ...x, m: team.find((t) => t.slug === x.slug) })).filter((x) => x.m && x.m.show);
 ---
 <Base title={p.title} description={p.description}>
   <div class="container">
@@ -35,6 +37,27 @@ const enc = encodeURIComponent(url);
         </div>
       </aside>
     </div>
+
+    {p.scope && p.scope.length > 0 && (
+      <section class="credit">
+        <h2>BASE-ի կատարած աշխատանքները</h2>
+        <ul>{p.scope.map((w) => <li>{w}</li>)}</ul>
+      </section>
+    )}
+    {people.length > 0 && (
+      <section class="credit">
+        <h2>Մասնագետներ և դերերը</h2>
+        <div class="people">
+          {people.map((x) => (
+            <a class="person" href={`/team/${x.m.slug}`}>
+              <strong>{x.m.name}</strong>
+              <span class="pos">{x.m.role}</span>
+              <span class="what">{x.role}</span>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
 
     {p.mapQuery && (
       <section class="section" style="padding-bottom:0">
